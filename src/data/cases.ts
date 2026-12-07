@@ -137,7 +137,7 @@ const enFaq: FaqItem[] = [
   },
 ];
 
-export const SITE_URL = "https://adrianaito.com";
+export const SITE_URL = "https://www.adrianaito.com";
 
 export const paymentAutomationPaths: Record<CaseLocale, string> = {
   pt: "/case/automacao-de-pagamentos",
