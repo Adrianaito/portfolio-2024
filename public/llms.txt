@@ -1,0 +1,21 @@
+# Adriana Ito
+
+> Software engineer based in Barcelona. Head of Engineering at Matinno and independent consultant in business process automation and systems integration, with a focus on financial workflows.
+
+## Pages
+
+- [Portfolio and resume](https://adrianaito.com/): experience, projects and tech stack (React, Next.js, TypeScript, Python, Flask, PostgreSQL, AWS).
+- [Case study: payment automation (English)](https://adrianaito.com/case/payment-automation): payment automation for a multi-company operation, covering routing to each company's account, bank confirmation tracking, receipt filing, duplicate-payment controls and per-company error handling.
+- [Case de automação de pagamentos (Português)](https://adrianaito.com/case/automacao-de-pagamentos): the same case study in Portuguese.
+- [Contact](https://adrianaito.com/contact)
+
+## Services
+
+- Financial and payment workflow automation (bank APIs, management systems, receipts and reconciliation)
+- White-label technical partnership for agencies delivering financial integrations under their own brand
+
+## Contact
+
+- Email: contact@adrianaito.com
+- LinkedIn: https://www.linkedin.com/in/adriana-ito/
+- GitHub: https://github.com/Adrianaito
