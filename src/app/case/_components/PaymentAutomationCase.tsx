@@ -4,6 +4,7 @@ import { cn } from "../../_lib/utils";
 import PaymentFlow from "./PaymentFlow";
 import {
   CaseLocale,
+  SITE_URL,
   paymentAutomationCase,
   paymentAutomationPaths,
 } from "@/data/cases";
@@ -24,12 +25,28 @@ export default function PaymentAutomationCase({
   locale: CaseLocale;
 }) {
   const c = paymentAutomationCase[locale];
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: c.title,
+    description: c.description,
+    inLanguage: c.htmlLang,
+    url: `${SITE_URL}${paymentAutomationPaths[locale]}`,
+    mainEntityOfPage: `${SITE_URL}${paymentAutomationPaths[locale]}`,
+    datePublished: "2026-12-07",
+    author: { "@type": "Person", name: "Adriana Ito", url: SITE_URL },
+    about: ["Payment automation", "Systems integration", "Business process automation"],
+  };
 
   return (
     <main
       lang={c.htmlLang}
       className="min-h-screen w-full pt-16 lg:pt-0 lg:pl-28 font-common"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <article className="mx-auto max-w-2xl px-6 py-12 md:px-12 md:py-20 lg:py-24">
         <nav
           aria-label={c.languageLabel}
@@ -101,6 +118,28 @@ export default function PaymentAutomationCase({
               {paragraph}
             </p>
           ))}
+        </section>
+
+        <section className="mb-12 md:mb-16" aria-labelledby="faq">
+          <h2 id="faq" className={sectionTitle}>
+            {c.faqTitle}
+          </h2>
+          <div className="divide-y divide-border/30 border-y border-border/30">
+            {c.faq.map((item) => (
+              <details key={item.q} className="group py-4">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-bold text-main-title hover:text-link-hover [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 font-ms-dos text-xl leading-none text-link-hover transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 leading-relaxed text-content-2">{item.a}</p>
+              </details>
+            ))}
+          </div>
         </section>
 
         <footer className="border-t border-border/30 pt-10">

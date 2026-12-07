@@ -89,6 +89,54 @@ const enFlow: FlowContent = {
   note: "Human approval stays in the process: in the management system and, when required, at the bank.",
 };
 
+export type FaqItem = { q: string; a: string };
+
+const ptFaq: FaqItem[] = [
+  {
+    q: "Preciso trocar meu sistema de gestão?",
+    a: "Não necessariamente. O fluxo se conecta ao sistema que a operação já usa, desde que ele ofereça uma API ou outra forma de integração. Isso é avaliado antes do piloto.",
+  },
+  {
+    q: "Funciona com outros bancos?",
+    a: "Funciona com bancos que oferecem API de pagamentos para empresas. Cada banco tem regras próprias, então a API do banco escolhido é avaliada antes de começar.",
+  },
+  {
+    q: "Os pagamentos saem sem aprovação humana?",
+    a: "Não. A aprovação continua no sistema de gestão e, quando o banco exige, no próprio banco. Valores acima de um limite definido vão para revisão manual. A automação cuida do envio, da conferência e dos comprovantes.",
+  },
+  {
+    q: "Como funciona um piloto?",
+    a: "Escolhemos um banco, um sistema de gestão e uma rotina financeira, por exemplo o pagamento de fornecedores. O fluxo roda nesse recorte antes de ser ampliado para outras empresas ou rotinas.",
+  },
+  {
+    q: "Como funciona a parceria white-label com agências?",
+    a: "A agência mantém a relação com o cliente e entrega a integração com a própria marca. Eu cuido do desenvolvimento técnico da integração.",
+  },
+];
+
+const enFaq: FaqItem[] = [
+  {
+    q: "Do I need to replace my management system?",
+    a: "Not necessarily. The workflow connects to the system the operation already uses, as long as it offers an API or another way to integrate. This is assessed before the pilot.",
+  },
+  {
+    q: "Does it work with other banks?",
+    a: "It works with banks that offer a business payments API. Each bank has its own rules, so the chosen bank's API is assessed before starting.",
+  },
+  {
+    q: "Do payments go out without human approval?",
+    a: "No. Approval stays in the management system and, when the bank requires it, at the bank. Amounts above a set limit go to manual review. The automation handles sending, follow-up and receipts.",
+  },
+  {
+    q: "How does a pilot work?",
+    a: "We pick one bank, one management system and one financial routine, such as supplier payments. The workflow runs on that scope before being extended to other companies or routines.",
+  },
+  {
+    q: "How does the white-label partnership with agencies work?",
+    a: "The agency keeps the client relationship and delivers the integration under its own brand. I handle the technical development of the integration.",
+  },
+];
+
 export const SITE_URL = "https://adrianaito.com";
 
 export const paymentAutomationPaths: Record<CaseLocale, string> = {
@@ -126,6 +174,8 @@ export const paymentAutomationCase = {
     anonymizedNote:
       "Case anonimizado: nomes, instituições e dados da operação foram omitidos.",
     flow: ptFlow,
+    faqTitle: "Perguntas frequentes",
+    faq: ptFaq,
   },
   en: {
     htmlLang: "en",
@@ -156,6 +206,8 @@ export const paymentAutomationCase = {
     anonymizedNote:
       "Anonymized case: names, institutions and operational data have been omitted.",
     flow: enFlow,
+    faqTitle: "Frequently asked questions",
+    faq: enFaq,
   },
 } as const;
 
@@ -177,6 +229,7 @@ export function paymentAutomationMetadata(locale: CaseLocale) {
       url: `${SITE_URL}${paymentAutomationPaths[locale]}`,
       locale: c.ogLocale,
       type: "article" as const,
+      images: [{ url: "/opengraph-image.jpg" }],
     },
   };
 }
