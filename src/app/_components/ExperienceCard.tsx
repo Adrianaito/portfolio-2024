@@ -44,6 +44,7 @@ export default function ExperienceCard({
                   link={extLink.link}
                   title={extLink.title}
                   icon={<Link2 size={16} />}
+                  newTab={!extLink.link.startsWith("/")}
                 />
               ))}
           </div>

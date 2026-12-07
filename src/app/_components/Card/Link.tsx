@@ -6,6 +6,7 @@ type ContentLinkProps = {
   icon?: React.ReactNode;
   className?: string;
   download?: boolean;
+  newTab?: boolean;
 };
 
 export function CardLink({
@@ -14,14 +15,15 @@ export function CardLink({
   icon,
   className,
   download,
+  newTab = true,
 }: ContentLinkProps) {
   return (
     <div className="z-10 sm:col-span-6 group/link-bottom mt-4">
       <div className="leading-snug text-link ">
         <a
           href={link}
-          target="_blank"
-          rel="noreferrer"
+          target={newTab ? "_blank" : undefined}
+          rel={newTab ? "noreferrer" : undefined}
           download={download}
           className={cn(
             "inline-flex",

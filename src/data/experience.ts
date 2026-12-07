@@ -25,6 +25,12 @@ export const experiences = [
     companyLink: "",
     startDate: "2024",
     endDate: "Present",
+    extLinks: [
+      {
+        link: "/case/payment-automation",
+        title: "Case study: payment automation",
+      },
+    ],
     techStack: ["Next.js", "React", "WordPress", "HubSpot", "AEM", "GraphQL"],
     description: [
       "Developing headless WordPress sites with Next.js and WPGraphQL for fast, SEO-optimized performance. Customizing HubSpot themes, integrating CRM workflows with HubDB. Creating custom AEM components with HTL and JavaScript for dynamic content management.",

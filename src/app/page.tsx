@@ -12,6 +12,7 @@ import { projects } from "@/data/projects";
 import { experiences } from "@/data/experience";
 import { Card } from "./_components/Card";
 import { Download } from "lucide-react";
+import Link from "next/link";
 
 export default function Home() {
   const scrollContainer = useRef(null);
@@ -61,6 +62,19 @@ export default function Home() {
                       Matinno.
                     </a>{" "}
                   </p>
+                  <div className="mt-8 border-l-2 border-border/40 pl-4 font-common">
+                    <p className="text-xs font-bold uppercase tracking-widest text-content-1">
+                      Independent consulting
+                    </p>
+                    <p className="pt-1 text-base">
+                      <Link
+                        href="/case/payment-automation"
+                        className="text-link-hover hover:text-white hover:underline"
+                      >
+                        Case study: payment automation &rarr;
+                      </Link>
+                    </p>
+                  </div>
                   {/* <span className="pr-2">&</span> */}
                   {/* <a
                     href="https://investmentresearch.astrisadvisory.com/equity-research"
