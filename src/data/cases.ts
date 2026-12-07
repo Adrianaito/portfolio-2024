@@ -26,12 +26,12 @@ const ptFlow: FlowContent = {
     },
     {
       title: "Validações",
-      text: "Confere a empresa, os campos obrigatórios e o limite de valor para pagamento automático. No PIX, o fornecedor precisa estar cadastrado; no boleto, o código não pode ter sido pago antes.",
+      text: "Confere a empresa, os campos obrigatórios e o limite de valor para pagamento automático. No PIX, o fornecedor precisa estar cadastrado; no boleto, o fluxo confere se aquele código já foi pago pela automação.",
       branch: "Se alguma validação falhar, o pagamento vai para revisão com o motivo registrado.",
     },
     {
       title: "Envio ao banco",
-      text: "O pagamento sai pela conta da empresa correspondente, com uma chave que impede o banco de processar o mesmo pedido duas vezes.",
+      text: "O pagamento sai pela conta da empresa correspondente, com uma chave que ajuda a evitar pagamentos em duplicidade quando a mesma solicitação é reenviada.",
     },
     {
       title: "Retorno do banco",
@@ -62,12 +62,12 @@ const enFlow: FlowContent = {
     },
     {
       title: "Checks",
-      text: "Validates the company, required fields and the limit for automatic payments. For instant transfers, the supplier must be registered; for bank slips, the code must not have been paid before.",
+      text: "Validates the company, required fields and the limit for automatic payments. For instant transfers, the supplier must be registered; for bank slips, the workflow checks whether that code was already paid through the automation.",
       branch: "If any check fails, the payment goes to review with the reason recorded.",
     },
     {
       title: "Sent to the bank",
-      text: "The payment leaves from the matching company's account, with a key that stops the bank from processing the same request twice.",
+      text: "The payment leaves from the matching company's account, with a key that helps prevent duplicate payments when the same request is resent.",
     },
     {
       title: "Bank response",
@@ -112,7 +112,7 @@ export const paymentAutomationCase = {
       "direciona cada pagamento para a conta da empresa correspondente;",
       "acompanha a confirmação do banco;",
       "arquiva o comprovante de cada pagamento;",
-      "protege contra pagamentos em duplicidade;",
+      "tem controles para evitar pagamentos em duplicidade;",
       "trata as falhas separadamente, empresa por empresa.",
     ],
     startTitle: "Como podemos começar",
@@ -142,7 +142,7 @@ export const paymentAutomationCase = {
       "routes each payment to the matching company's account;",
       "tracks the bank's confirmation;",
       "files the receipt for each payment;",
-      "guards against duplicate payments;",
+      "has controls to prevent duplicate payments;",
       "handles failures separately for each company.",
     ],
     startTitle: "How we can start",
